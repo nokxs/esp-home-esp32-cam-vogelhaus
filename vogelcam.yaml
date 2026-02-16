@@ -1,0 +1,104 @@
+esphome:
+  name: vogelcam
+  friendly_name: VogelCam
+  comment: ESP32-CAM Nachtsicht Kamera
+
+esp32:
+  board: esp32cam
+  framework:
+    type: arduino
+
+# Logs (reduziert für Stabilität)
+logger:
+  baud_rate: 0
+
+# API für ioBroker / lokale Steuerung
+api:
+
+# OTA Updates
+ota:
+  platform: esphome
+  password: "VogelhausOtaPassword"
+
+# safe_mode: true
+
+wifi:
+  ssid: "subberawesom"
+  password: "this-wifi-is-subber-awesome-and-nice"
+  power_save_mode: none
+  reboot_timeout: 0s
+  fast_connect: true
+
+# IR LED (Flash LED Pin ersetzt)
+output:
+  - platform: gpio
+    pin: GPIO4
+    id: ir_led
+
+switch:
+  - platform: output
+    name: IR Licht
+    output: ir_led
+    restore_mode: ALWAYS_ON
+
+# Kamera
+esp32_camera:
+  name: VogelCam Stream
+  # idle_framerate: 0.2 fps
+
+  external_clock:
+    pin: GPIO0
+    frequency: 20MHz
+
+  i2c_id: camera_i2c
+
+  i2c_pins:
+    sda: GPIO26
+    scl: GPIO27
+
+  data_pins: [GPIO5, GPIO18, GPIO19, GPIO21, GPIO36, GPIO39, GPIO34, GPIO35]
+  vsync_pin: GPIO25
+  href_pin: GPIO23
+  pixel_clock_pin: GPIO22
+  power_down_pin: GPIO32
+
+  resolution: 640x480
+  jpeg_quality: 12
+  max_framerate: 12 fps
+
+  # Nachtsicht Optimierung
+  brightness: 1
+  contrast: 1
+  saturation: -2
+  agc_gain_ceiling: 32x
+  aec2: true
+  agc_mode: auto
+  aec_mode: auto
+
+  vertical_flip: false
+  horizontal_mirror: false
+
+# Webstream
+esp32_camera_web_server:
+  - port: 8080
+
+# # Bewegungserkennung
+# binary_sensor:
+#   - platform: esp32_camera
+#     name: Bewegung erkannt
+#     id: motion
+#     filters:
+#       - delayed_on: 200ms
+#     on_press:
+#       then:
+#         - logger.log: "Bewegung erkannt"
+
+# Status Sensoren
+sensor:
+  - platform: wifi_signal
+    name: WLAN Signal
+    update_interval: 60s
+
+  - platform: uptime
+    name: Laufzeit
+
