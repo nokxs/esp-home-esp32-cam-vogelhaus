@@ -10,7 +10,7 @@ esp32:
 
 # Logs (reduziert für Stabilität)
 logger:
-  baud_rate: 0
+  level: DEBUG
 
 # API für ioBroker / lokale Steuerung
 api:
@@ -23,7 +23,7 @@ ota:
 # safe_mode: true
 
 wifi:
-  ssid: "subberawesom"
+  ssid: "subberawesome"
   password: "this-wifi-is-subber-awesome-and-nice"
   power_save_mode: none
   reboot_timeout: 0s
@@ -42,6 +42,17 @@ switch:
     restore_mode: ALWAYS_ON
 
 # Kamera
+# I2C bus used by the camera
+i2c:
+  - id: camera_i2c
+    sda: GPIO26
+    scl: GPIO27
+
+# PSRAM is required by the esp32_camera component
+psram:
+  mode: quad
+  speed: 40MHz
+
 esp32_camera:
   name: VogelCam Stream
   # idle_framerate: 0.2 fps
@@ -51,10 +62,6 @@ esp32_camera:
     frequency: 20MHz
 
   i2c_id: camera_i2c
-
-  i2c_pins:
-    sda: GPIO26
-    scl: GPIO27
 
   data_pins: [GPIO5, GPIO18, GPIO19, GPIO21, GPIO36, GPIO39, GPIO34, GPIO35]
   vsync_pin: GPIO25
@@ -81,6 +88,7 @@ esp32_camera:
 # Webstream
 esp32_camera_web_server:
   - port: 8080
+    mode: stream
 
 # # Bewegungserkennung
 # binary_sensor:
