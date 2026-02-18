@@ -12,6 +12,9 @@ esp32:
 logger:
   level: DEBUG
 
+web_server:
+  port: 80
+
 # API für ioBroker / lokale Steuerung
 api:
 
